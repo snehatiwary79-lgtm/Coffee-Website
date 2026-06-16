@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veloura Coffee — Luxury Artisan Coffee</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="loader">
+  <div class="ld-inner">
+    <div class="ld-cup">☕</div>
+    <div class="ld-logo">Veloura</div>
+    <div class="ld-bar"><div class="ld-fill"></div></div>
+  </div>
+</div>
+
+<canvas id="ptc"></canvas>
+<div class="blob bl1"></div>
+<div class="blob bl2"></div>
+<div class="blob bl3"></div>
+
+<nav id="nav">
+  <a href="#" class="logo">Vel<span>oura</span></a>
+  <ul id="navLinks">
+    <li><a href="#coffees">Menu</a></li>
+    <li><a href="#recommender">AI Pick</a></li>
+    <li><a href="#about">Story</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#book">Reserve</a></li>
+  </ul>
+  <div class="nav-r">
+    <button class="cart-btn" onclick="toggleCart()">
+      <span>🛒</span> <span id="cartCount">0</span>
+    </button>
+    <button class="btn-gold" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Book Table</button>
+  </div>
+  <button class="ham" id="ham">☰</button>
+</nav>
+
+<div class="mob-nav" id="mobNav">
+  <a href="#coffees">Menu</a>
+  <a href="#recommender">AI Pick</a>
+  <a href="#about">Story</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#book">Reserve</a>
+</div>
+
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-head">
+    <h3>Your Order</h3>
+    <button onclick="toggleCart()">✕</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total">Total: $<span id="cartTotal">0.00</span></div>
+    <button class="btn-gold" onclick="checkout()">Checkout</button>
+  </div>
+</div>
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="steam-wrap">
+    <div class="steam s1"></div>
+    <div class="steam s2"></div>
+    <div class="steam s3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-label">✦ Est. 2015 · Milan · Artisan Roasters</div>
+    <h1 class="hero-h1">Where Every Sip<br><em>Tells a Story.</em></h1>
+    <p class="hero-sub">Handcrafted with single-origin beans from the world's finest estates. Experience coffee as it was meant to be.</p>
+    <div class="hero-btns">
+      <button class="btn-gold big" onclick="document.getElementById('coffees').scrollIntoView({behavior:'smooth'})">Explore Menu</button>
+      <button class="btn-outline big" onclick="document.getElementById('recommender').scrollIntoView({behavior:'smooth'})">AI Coffee Pick ✦</button>
+    </div>
+  </div>
+  <div class="hero-cup">
+    <div class="cup-wrap">
+      <div class="cup-body">☕</div>
+      <div class="cup-glow"></div>
+    </div>
+  </div>
+</section>
+
+<section id="coffees">
+  <div class="sec-head">
+    <div class="sec-lbl">✦ Signature Collection</div>
+    <h2>Crafted for Connoisseurs</h2>
+    <p>Every cup a ceremony. Every blend a masterpiece.</p>
+  </div>
+  <div class="coffee-grid" id="coffeeGrid"></div>
+</section>
+
+<section id="recommender">
+  <div class="sec-head">
+    <div class="sec-lbl">✦ AI Sommelier</div>
+    <h2>Your Perfect Cup</h2>
+    <p>Tell us how you feel — our AI will find your ideal brew.</p>
+  </div>
+  <div class="rec-wrap">
+    <div class="rec-form">
+      <div class="rec-group">
+        <label>Your Mood</label>
+        <div class="rec-opts" id="mood">
+          <button class="r-opt" onclick="pick(this,'mood','relaxed')">😌 Relaxed</button>
+          <button class="r-opt" onclick="pick(this,'mood','energized')">⚡ Energized</button>
+          <button class="r-opt" onclick="pick(this,'mood','focused')">🎯 Focused</button>
+          <button class="r-opt" onclick="pick(this,'mood','social')">🎉 Social</button>
+        </div>
+      </div>
+      <div class="rec-group">
+        <label>Weather Outside</label>
+        <div class="rec-opts" id="weather">
+          <button class="r-opt" onclick="pick(this,'weather','hot')">☀️ Hot</button>
+          <button class="r-opt" onclick="pick(this,'weather','cold')">❄️ Cold</button>
+          <button class="r-opt" onclick="pick(this,'weather','rainy')">🌧 Rainy</button>
+          <button class="r-opt" onclick="pick(this,'weather','mild')">🌤 Mild</button>
+        </div>
+      </div>
+      <div class="rec-group">
+        <label>Sweetness Level</label>
+        <div class="rec-opts" id="sweet">
+          <button class="r-opt" onclick="pick(this,'sweet','none')">0 — Pure</button>
+          <button class="r-opt" onclick="pick(this,'sweet','light')">Light</button>
+          <button class="r-opt" onclick="pick(this,'sweet','medium')">Medium</button>
+          <button class="r-opt" onclick="pick(this,'sweet','sweet')">Very Sweet</button>
+        </div>
+      </div>
+      <div class="rec-group">
+        <label>Milk Preference</label>
+        <div class="rec-opts" id="milk">
+          <button class="r-opt" onclick="pick(this,'milk','none')">No Milk</button>
+          <button class="r-opt" onclick="pick(this,'milk','oat')">Oat</button>
+          <button class="r-opt" onclick="pick(this,'milk','full')">Full Cream</button>
+          <button class="r-opt" onclick="pick(this,'milk','almond')">Almond</button>
+        </div>
+      </div>
+      <button class="btn-gold big" style="width:100%" onclick="recommend()">✦ Find My Coffee</button>
+    </div>
+    <div class="rec-result" id="recResult">
+      <div class="rec-placeholder">
+        <div class="rec-ph-icon">☕</div>
+        <p>Answer the questions and we'll reveal your perfect Veloura brew.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="sec-head">
+    <div class="sec-lbl">✦ Full Menu</div>
+    <h2>The Veloura Menu</h2>
+  </div>
+  <div class="menu-tabs">
+    <button class="m-tab active" onclick="filterMenu('hot',this)">Hot Coffees</button>
+    <button class="m-tab" onclick="filterMenu('cold',this)">Cold Coffees</button>
+    <button class="m-tab" onclick="filterMenu('dessert',this)">Desserts</button>
+    <button class="m-tab" onclick="filterMenu('snack',this)">Snacks</button>
+    <button class="m-tab" onclick="filterMenu('signature',this)">Signature</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-left">
+      <div class="sec-lbl">✦ Our Story</div>
+      <h2>From Bean to<br><em>Perfection.</em></h2>
+      <p>Veloura was born in Milan, 2015, from an obsession with the perfect espresso. We source single-origin beans from Ethiopia, Colombia, and Sumatra — roasted in small batches to bring out their true character.</p>
+      <p style="margin-top:1rem">Every barista at Veloura trains for six months before pulling their first shot. We believe coffee is not just a drink — it is a ritual, a pause, a moment of pure presence.</p>
+      <button class="btn-outline" style="margin-top:2rem">Read Our Story →</button>
+    </div>
+    <div class="about-right">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-num" data-target="48000">0</div>
+          <div class="stat-lbl">Cups Monthly</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-target="12">0</div>
+          <div class="stat-lbl">Years of Craft</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-target="18">0</div>
+          <div class="stat-lbl">Bean Origins</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-target="96">0</div>
+          <div class="stat-lbl">% Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="sec-head">
+    <div class="sec-lbl">✦ Atmosphère</div>
+    <h2>A World of Coffee</h2>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<section id="testimonials">
+  <div class="sec-head">
+    <div class="sec-lbl">✦ Voices</div>
+    <h2>What Our Guests Say</h2>
+  </div>
+  <div class="testi-track" id="testiTrack">
+    <div class="testi-inner" id="testiInner"></div>
+  </div>
+  <div class="testi-dots" id="testiDots"></div>
+</section>
+
+<section id="offers">
+  <div class="sec-head">
+    <div class="sec-lbl">✦ Limited Time</div>
+    <h2>Exclusive Offers</h2>
+  </div>
+  <div class="offers-grid" id="offersGrid"></div>
+</section>
+
+<section id="book">
+  <div class="sec-head">
+    <div class="sec-lbl">✦ Reservations</div>
+    <h2>Reserve Your Table</h2>
+    <p>Let us prepare the perfect setting for your visit.</p>
+  </div>
+  <div class="book-wrap">
+    <form class="book-form" onsubmit="bookTable(event)">
+      <div class="form-row">
+        <div class="f-grp">
+          <label>Full Name</label>
+          <input type="text" id="bName" placeholder="Alessandro Rossi" required>
+        </div>
+        <div class="f-grp">
+          <label>Email</label>
+          <input type="email" id="bEmail" placeholder="hello@email.com" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="f-grp">
+          <label>Date</label>
+          <input type="date" id="bDate" required>
+        </div>
+        <div class="f-grp">
+          <label>Time</label>
+          <select id="bTime">
+            <option>8:00 AM</option><option>9:00 AM</option><option>10:00 AM</option>
+            <option>11:00 AM</option><option>12:00 PM</option><option>2:00 PM</option>
+            <option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option>
+            <option>6:00 PM</option><option>7:00 PM</option>
+          </select>
+        </div>
+        <div class="f-grp">
+          <label>Guests</label>
+          <select id="bGuests">
+            <option>1</option><option>2</option><option>3</option>
+            <option>4</option><option>5</option><option>6+</option>
+          </select>
+        </div>
+      </div>
+      <div class="f-grp">
+        <label>Special Requests</label>
+        <textarea id="bNote" rows="3" placeholder="Any dietary needs, occasions, preferences…"></textarea>
+      </div>
+      <button type="submit" class="btn-gold big" style="width:100%">Confirm Reservation ✦</button>
+    </form>
+  </div>
+</section>
+
+<section id="newsletter">
+  <div class="news-wrap">
+    <div class="news-left">
+      <div class="sec-lbl">✦ Stay Connected</div>
+      <h2>Join the Inner Circle</h2>
+      <p>Weekly brewing notes, seasonal menus, and members-only offers.</p>
+    </div>
+    <div class="news-right">
+      <form class="news-form" onsubmit="subscribe(event)">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit" class="btn-gold">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="logo">Vel<span>oura</span></div>
+      <p>Handcrafted coffee. Extraordinary moments. Since 2015.</p>
+      <div class="socials">
+        <a href="#">𝕏</a><a href="#">📸</a><a href="#">▶️</a><a href="#">in</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <strong>Explore</strong>
+      <a href="#coffees">Our Coffees</a>
+      <a href="#menu">Full Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#book">Reservations</a>
+    </div>
+    <div class="foot-col">
+      <strong>Company</strong>
+      <a href="#">Our Story</a>
+      <a href="#">Sourcing</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+    </div>
+    <div class="foot-col">
+      <strong>Hours</strong>
+      <span>Mon–Fri: 7am – 9pm</span>
+      <span>Saturday: 8am – 10pm</span>
+      <span>Sunday: 9am – 8pm</span>
+      <span style="margin-top:.5rem;color:var(--gold)">📍 12 Via della Spiga, Milan</span>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>©️ 2025 Veloura Coffee. All rights reserved.</span>
+    <span>Brewed with passion ☕</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-ov" id="modalOv" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
